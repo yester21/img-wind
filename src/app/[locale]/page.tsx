@@ -103,6 +103,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   return (
     <div>
       <section className="text-center pt-6 pb-12">
+        <p className="mb-3 text-[15px] font-semibold tracking-[0.08em] text-primary">
+          {l === "ko" ? "유즈픽 · USEPIC" : "USEPIC"}
+        </p>
         <h1 className="text-[36px] sm:text-[50px] leading-tight font-semibold tracking-tight text-ink">
           {d.home.hero1}
           <br />

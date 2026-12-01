@@ -4,7 +4,7 @@ import type { Locale } from "./config";
  * 검색 결과용 제목·설명. 화면의 도구 이름(사전 title/desc)과 분리해 실제 검색어에 맞춘다.
  * 키워드 근거: 구글·네이버 자동완성 (2026-11, "사진 용량 줄이기", "webp jpg 변환", "누끼 따기" 등).
  * 항목이 없는 언어·페이지는 사전의 title/desc 를 그대로 쓴다.
- * 홈(home)은 브랜드까지 포함한 전체 제목, 나머지는 레이아웃 템플릿이 " | 유즈픽"을 붙인다.
+ * 홈(home)은 브랜드를 맨 앞에 둔 전체 제목(브랜드 검색 "유즈픽" 대응), 나머지는 레이아웃 템플릿이 " | 유즈픽"을 붙인다.
  */
 export type SeoPage =
   | "home"
@@ -27,7 +27,7 @@ type SeoText = { title: string; desc: string };
 const seoMeta: Partial<Record<Locale, Partial<Record<SeoPage, SeoText>>>> = {
   ko: {
     home: {
-      title: "무료 이미지 변환·압축·크기 조절 사이트 | 유즈픽",
+      title: "유즈픽 - 무료 이미지 변환·압축·크기 조절 사이트",
       desc: "WebP·JPG·PNG·HEIC 변환, 사진 용량 줄이기, 크기 조절, 배경 제거까지 12가지 이미지 도구를 무료로. 업로드 없이 브라우저에서 바로 처리해요.",
     },
     convert: {
@@ -85,7 +85,7 @@ const seoMeta: Partial<Record<Locale, Partial<Record<SeoPage, SeoText>>>> = {
   },
   en: {
     home: {
-      title: "Free Image Converter, Compressor & Resizer | Usepic",
+      title: "Usepic - Free Image Converter, Compressor & Resizer",
       desc: "Convert WebP, JPG, PNG and HEIC, compress images to 100KB or 1MB, resize, crop and remove backgrounds — 12 free tools that run in your browser, no upload.",
     },
     convert: {
@@ -143,7 +143,7 @@ const seoMeta: Partial<Record<Locale, Partial<Record<SeoPage, SeoText>>>> = {
   },
   ja: {
     home: {
-      title: "無料 画像変換・圧縮・サイズ変更ツール | Usepic",
+      title: "Usepic - 無料 画像変換・圧縮・サイズ変更ツール",
       desc: "WebP・JPG・PNG・HEICの変換、画像圧縮、サイズ変更、背景削除まで12種類の画像ツールを無料で。アップロード不要、ブラウザですぐ処理。",
     },
     convert: {
@@ -201,7 +201,7 @@ const seoMeta: Partial<Record<Locale, Partial<Record<SeoPage, SeoText>>>> = {
   },
   zh: {
     home: {
-      title: "免费图片格式转换·压缩·尺寸修改工具 | Usepic",
+      title: "Usepic - 免费图片格式转换·压缩·尺寸修改工具",
       desc: "WebP、JPG、PNG、HEIC格式转换，图片压缩，尺寸修改，在线抠图等12款免费图片工具。无需上传，浏览器内直接处理。",
     },
     convert: {
@@ -259,7 +259,7 @@ const seoMeta: Partial<Record<Locale, Partial<Record<SeoPage, SeoText>>>> = {
   },
   "zh-TW": {
     home: {
-      title: "免費圖片轉檔·壓縮·縮小工具 | Usepic",
+      title: "Usepic - 免費圖片轉檔·壓縮·縮小工具",
       desc: "WebP、JPG、PNG、HEIC轉檔，圖片壓縮、縮小尺寸、線上去背等12款免費圖片工具。不需上傳，瀏覽器中直接處理。",
     },
     convert: {
@@ -317,7 +317,7 @@ const seoMeta: Partial<Record<Locale, Partial<Record<SeoPage, SeoText>>>> = {
   },
   id: {
     home: {
-      title: "Ubah Format, Kompres & Ubah Ukuran Gambar Gratis | Usepic",
+      title: "Usepic - Ubah Format, Kompres & Ubah Ukuran Gambar Gratis",
       desc: "Ubah WebP, JPG, PNG, HEIC, kompres foto jadi 200KB atau 1 MB, ubah ukuran, crop dan hapus background — 12 alat gambar gratis di browser, tanpa unggah.",
     },
     convert: {
@@ -375,7 +375,7 @@ const seoMeta: Partial<Record<Locale, Partial<Record<SeoPage, SeoText>>>> = {
   },
   th: {
     home: {
-      title: "แปลงไฟล์รูป ลดขนาดรูป ปรับขนาดรูป ฟรี | Usepic",
+      title: "Usepic - แปลงไฟล์รูป ลดขนาดรูป ปรับขนาดรูป ฟรี",
       desc: "แปลง WebP JPG PNG HEIC ลดขนาดรูปภาพ ปรับขนาด ครอปรูป และลบพื้นหลัง รวม 12 เครื่องมือฟรี ทำงานในเบราว์เซอร์ ไม่ต้องอัปโหลด",
     },
     convert: {
@@ -433,7 +433,7 @@ const seoMeta: Partial<Record<Locale, Partial<Record<SeoPage, SeoText>>>> = {
   },
   ru: {
     home: {
-      title: "Конвертер, сжатие и изменение размера фото онлайн | Usepic",
+      title: "Usepic - конвертер, сжатие и изменение размера фото онлайн",
       desc: "Конвертируйте WebP, JPG, PNG, HEIC, сжимайте фото до 1 МБ, меняйте размер, обрезайте и удаляйте фон — 12 бесплатных инструментов в браузере без загрузки.",
     },
     convert: {

@@ -81,6 +81,8 @@ export default async function LocaleLayout({
   const d = getDictionary(l);
   const logoSrc = l === "ko" ? "/brand/usepic-ko.svg" : "/brand/usepic-en.svg";
   const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://usepic.net";
+  /** 브랜드 검색어(유즈픽·USEPIC 등)를 같은 사이트로 묶기 위한 별칭 */
+  const BRAND_ALT_NAMES = ["유즈픽", "USEPIC", "Usepic", "UsePic", "usepic.net"];
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -88,14 +90,17 @@ export default async function LocaleLayout({
         "@type": "Organization",
         "@id": `${BASE}/#organization`,
         name: brandName(l),
-        url: `${BASE}/${l}`,
+        alternateName: BRAND_ALT_NAMES,
+        url: `${BASE}/`,
         logo: `${BASE}${l === "ko" ? "/brand/usepic-ko.svg" : "/brand/usepic-en.svg"}`,
       },
       {
         "@type": "WebSite",
         "@id": `${BASE}/#website`,
         name: brandName(l),
-        url: `${BASE}/${l}`,
+        alternateName: BRAND_ALT_NAMES,
+        // 사이트 이름은 도메인 첫 화면 기준으로 판단되므로 언어 경로가 아닌 루트를 쓴다 (public/index.html 과 동일)
+        url: `${BASE}/`,
         inLanguage: l,
         publisher: { "@id": `${BASE}/#organization` },
       },
